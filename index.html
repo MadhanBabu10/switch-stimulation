@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#26285c"><link rel="icon" href="switch-mark.png"><title>SWITCH | Coolant process simulator</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="workflow.css"><link rel="stylesheet" href="eye.css"></head>
+<body><header><div class="brand"><img src="switch-wordmark.jpg" alt="SWITCH" class="wordmark"><span class="divider"></span><small>Coolant process simulator</small></div><button id="full">Full screen</button></header>
+<main class="studio"><div class="viewbar"><h1>Factory</h1><div class="tabs"><button id="orbit">Live 3D factory</button><button id="factory">Front image</button></div><button id="operatorMode">Operator workflow</button><button id="instruments">Instruments</button></div>
+<section class="stage">
+  <div id="pan"><div id="picture"><img src="factory.png" alt="Five glass process tanks and clear feed and discharge pipes in a factory"><div id="photoLabels"></div></div></div>
+  <div id="model" hidden>
+    <canvas tabindex="0" aria-label="Interactive 3D coolant plant. Drag to rotate, scroll to zoom or use left and right arrow keys."></canvas>
+    <div id="eyeScene" hidden tabindex="0" aria-label="Operator eye view. Drag or use the arrow keys to look around. Press Home to follow the operator.">
+      <div id="eyeStation" class="eyeStation" hidden>
+        <div class="eyeStationHead"><span id="eyeStationName"></span><span id="eyeStationState"></span></div>
+        <div class="eyeScreen">
+          <small id="eyeScreenTitle"></small><strong id="eyeScreenValue"></strong><span id="eyeScreenDetail"></span>
+          <button id="eyeControl" type="button" disabled><span id="eyeControlLabel">Start</span></button>
+        </div>
+        <div class="eyeStationControls">
+          <div class="eyeIndicator"><i></i><span id="eyeIndicatorText"></span></div>
+        </div>
+      </div>
+      <canvas id="eyeGesture" aria-hidden="true"></canvas>
+      <div class="eyeHud"><strong id="eyeHudMessage"></strong><span id="eyeHudMeter" hidden></span><button id="eyeAct" type="button">Walk to station</button></div>
+    </div>
+    <div class="camera">
+      <span id="cameraHint">Drag to orbit · Scroll to zoom</span>
+      <div id="eyeLookPad" class="eyeLookPad" role="group" aria-label="Look around" hidden>
+        <button id="eyeLookLeft" type="button" aria-label="Look left" title="Look left">←</button>
+        <button id="eyeLookUp" type="button" aria-label="Look up" title="Look up">↑</button>
+        <button id="eyeLookDown" type="button" aria-label="Look down" title="Look down">↓</button>
+        <button id="eyeLookRight" type="button" aria-label="Look right" title="Look right">→</button>
+      </div>
+      <button id="eyeFollow" hidden disabled>Follow operator</button><button id="eyeWave" hidden>Wave</button><button id="eyeClean" aria-pressed="false" hidden>Clean view</button><button id="eyeView" aria-pressed="false">Operator eye</button><button id="labels">Hide labels</button><button id="homeView">Reset view</button>
+    </div>
+  </div>
+</section>
+<section id="workflow" class="workflow" hidden aria-label="Operator workflow">
+<div class="workflowHead"><span>OPERATOR WORKFLOW</span><button id="closeWorkflow" aria-label="Close operator workflow">×</button></div>
+<details class="tourSettings" open><summary>Batch controls</summary><div class="pair"><label>Batch size (L)<input id="tourSize" type="number" min="10" max="2000" value="1000"></label><label>DM water (%)<input id="tourShare" type="number" min="1" max="99" value="70"></label></div><label>Simulation speed<select id="tourSpeed"><option value="1">1× real time</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option></select></label></details>
+<img id="operatorPhoto" src="operator.jpeg" hidden alt=""><img id="operatorWalk" src="operator-walk.webp" hidden alt=""><script src="operator.js"></script>
+<div class="workflowStep"><span id="workflowNumber">1 / 6</span><h2 id="workflowTitle">Scan batch</h2><p id="workflowHelp">Scan or enter a batch code to load the recipe.</p></div>
+<form id="scanForm"><label id="scanLabel" for="scanCode">Batch or work order code</label><div class="scanRow"><input id="scanCode" autocomplete="off" placeholder="SW-1000-70"><button type="submit">Scan</button></div></form>
+<div id="workflowDetails"></div><label id="destinationRow" hidden>Deliver to<select id="destinationChoice"><option value="">Choose a receiving tank</option><option value="PLANT">Coolant Machine Tank (Plant)</option><option value="VEHICLE">Vehicle Tank (Depot)</option></select></label><button id="workflowAction" class="primary" disabled>Start preparation</button><div id="workflowMessage" role="status"></div><div id="workflowMeters"></div>
+<button id="playTour">Play full presentation</button><div class="workflowActions"><button id="workflowPause">Pause</button><button id="workflowStop">Stop</button><button id="resetTour">Reset</button></div></section>
+<div class="console"><div class="readout"><i></i><strong id="summary">Ready</strong><span id="clock">00:00:00</span></div><div class="sequence" id="sequence"></div><div class="commands"><button id="options">Batch controls</button><button class="primary" id="quick">Start batch</button></div></div></main>
+<dialog id="controlPanel"><div class="dialogTitle"><span>Operator console</span><button data-close="controlPanel">Close</button></div><aside class="card controls"><div class="bar"><h2>Batch control</h2><span class="status" id="status">Ready</span></div>
+<form id="settings"><label>Operating mode<select id="mode"><option>Auto</option><option>Manual</option></select></label><div class="pair"><label>Batch size (L)<input type="number" min="10" max="2000" value="1000" required id="size"></label><label>DM water (%)<input type="number" min="1" max="99" step="any" value="70" required id="share"></label></div><div class="recipe" id="recipe"></div>
+<label>Delivery destination<select id="dest"><option value="3">Plant · Coolant Machine Tank</option><option value="4">Depot · Vehicle Tank</option></select></label>
+<label>Simulation speed<select id="speed"><option value="1">1× real time</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option></select></label>
+<button class="primary" id="start" type="submit">Start batch</button></form>
+<div id="manual" hidden><strong id="route"></strong><div class="pair"><button id="valve"></button><button id="pump"></button></div></div>
+<div class="pair actions"><button id="pause" disabled>Pause</button><button id="reset">Reset batch</button></div><div id="notice" role="status"></div></aside></dialog><dialog id="instrumentPanel"><div class="dialogTitle"><h2>Instruments</h2><button data-close="instrumentPanel">Close</button></div><section class="card"><div class="bar"><h2>Tank inventory</h2><span class="muted">Level sensors</span></div><div id="inventory"></div></section>
+<div class="lower"><section class="card"><div class="bar"><h2>Flow instrumentation</h2></div><div class="tablewrap"><table><thead><tr><th>Instrument / pump</th><th>Flow</th><th>Total</th><th>Pump</th></tr></thead><tbody id="meters"></tbody></table></div><div id="valves"></div></section>
+<section class="card"><div class="bar"><h2>Process events</h2><span class="muted">Batch log</span></div><div id="events"></div></section></div>
+<p class="demo">Simulated values · Illustrative factory layout</p></dialog><script src="process.js"></script><script src="plant.js"></script><script src="app.js"></script><script src="studio.js"></script><script src="workflow.js"></script><script src="eye-gesture.js"></script><script src="eye.js"></script></body></html>

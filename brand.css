@@ -1,0 +1,31 @@
+:root {
+  --switch-violet: #494acb;
+  --switch-green: #00be8c;
+  --switch-ink: #20234a;
+  --switch-tint: #eef0ff;
+}
+header { background: white; color: var(--switch-ink); border-bottom: 2px solid var(--switch-green); }
+.brand .wordmark { display: block; width: 108px; height: 43px; object-fit: contain; }
+.brand .divider { background: #cfd2e7; }
+.brand small { color: var(--switch-ink); font-weight: 600; }
+header button { color: var(--switch-violet); border-color: #d2d5ec; }
+.viewbar { background: #f7f8ff; border-color: #d4d7ea; }
+.viewbar h1, h2, .dialogTitle { color: var(--switch-ink); }
+.tabs { background: #e3e5f3; }
+.tabs .selected { background: var(--switch-violet); color: white; }
+.console { background: var(--switch-ink); border-top: 2px solid var(--switch-green); }
+.commands .primary, .primary { background: var(--switch-violet); color: white; }
+.commands .primary:hover:enabled, .primary:hover:enabled, .tabs .selected:hover:enabled { background: #3839ad; color: white; }
+.step.on, .readout i { color: #7ff2cd; }
+.readout i { background: var(--switch-green); }
+.dialogTitle { background: var(--switch-tint); border-bottom: 2px solid var(--switch-green); }
+.photoTag, .instrumentTag, .assetInspection { background: #181e42ec; color: white; }
+.photoTag.active, .assetInspection { border-color: var(--switch-green); }
+.instrumentTag:hover:enabled, .instrumentTag:focus-visible { background: #393b90; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline-color: var(--switch-violet); }
+@media(max-width:500px) { .brand .wordmark { width: 82px; height: 36px; } }
+.instrumentTag.meterReadout {white-space:pre-line;text-align:left;line-height:1.35;padding:4px 7px;font-variant-numeric:tabular-nums;border-left:2px solid var(--switch-green)}
+.pipeOverlay path.stream{stroke-width:2.8;stroke-dasharray:9 3 2 32;opacity:.82;animation:liquidTravel .84s linear infinite;filter:none}
+.pipeOverlay path.core{stroke-width:13;opacity:.7}
+@keyframes liquidTravel{to{stroke-dashoffset:-46}}
+@media(prefers-reduced-motion:reduce){.pipeOverlay path.stream{animation:none}}

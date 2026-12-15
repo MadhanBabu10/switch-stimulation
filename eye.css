@@ -1,0 +1,196 @@
+#eyeScene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  color: #eafafa;
+  background: linear-gradient(90deg, #0b243436, transparent 30% 74%, #0b243424);
+}
+
+#eyeScene[hidden] { display: none; }
+#eyeScene:active { cursor: grabbing; }
+#eyeScene:focus-visible { outline: 2px solid #6ce4bf; outline-offset: -2px; }
+.eyeStation, .eyeHud { cursor: default; }
+
+.eyeStation {
+  position: absolute;
+  width: min(288px, 62%);
+  right: clamp(12px, 4%, 38px);
+  top: 56%;
+  padding: 14px;
+  transform: translateY(-50%);
+  border: 5px solid #3a4d52;
+  border-radius: 8px;
+  background: linear-gradient(118deg, #859899, #d2d9d5 42%, #87989b);
+  box-shadow: 0 12px 25px #11232b85, inset 1px 1px 2px #fff, inset -2px -2px 5px #394d53;
+}
+
+.eyeStation[hidden] { display: none; }
+.eyeStation:not([hidden]) { animation: station-reveal .24s ease-out both; }
+
+@keyframes station-reveal {
+  from { opacity: 0; transform: translate(12px, -46%) scale(.97); }
+  to { opacity: 1; transform: translate(0, -50%) scale(1); }
+}
+
+.eyeStation::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 40%;
+  width: 20%;
+  height: 30vh;
+  background: linear-gradient(90deg, #3b4d50, #9aabac 46%, #3b4d50);
+  border-inline: 1px solid #64777a;
+  box-shadow: 4px 4px 12px #12242d55;
+  z-index: -1;
+}
+
+.eyeStationHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: #132d39;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+#eyeStationState { color: #174c43; font-size: 10px; }
+
+.eyeScreen {
+  min-height: 90px;
+  margin: 10px 0;
+  padding: 9px 12px;
+  border: 5px solid #263942;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #1b4e58, #08222d 70%);
+  box-shadow: inset 0 0 18px #43e7c02d, 0 2px 5px #1b303d71;
+  display: grid;
+  align-content: center;
+}
+
+.eyeScreen small { color: #89efda; font: 700 10px Consolas, monospace; letter-spacing: .09em; }
+.eyeScreen strong { color: white; font-size: clamp(14px, 2vw, 19px); line-height: 1.15; margin-block: 3px; }
+.eyeScreen span { color: #c5e4e4; font-size: 11px; }
+.eyeStationControls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.eyeIndicator { display: flex; align-items: center; gap: 7px; color: #19343f; font-size: 11px; font-weight: 700; }
+.eyeIndicator i { width: 10px; height: 10px; flex: none; border-radius: 50%; background: #657377; box-shadow: inset 0 0 3px #192d31; }
+.eyeContact .eyeIndicator i, #eyeScene[data-phase=monitor] .eyeIndicator i { background: #21f5a3; box-shadow: 0 0 9px #00c880; }
+
+#eyeControl {
+  position: relative;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 7px;
+  padding: 5px 7px;
+  border: 1px solid #70dbc2;
+  border-radius: 3px;
+  background: linear-gradient(#1d655b, #124a43);
+  box-shadow: inset 0 1px 0 #a2ffe144;
+  color: #e8fff8;
+  opacity: 1;
+}
+
+#eyeControl span { color: inherit; font-size: 11px; }
+#eyeControl:enabled:hover { background: #287d68; }
+#eyeControl:enabled:focus-visible { outline: 2px solid #aafcf2; outline-offset: 2px; }
+.eyeDepressed #eyeControl {
+  background: #77f3be;
+  border-color: #effff7;
+  color: #123b31;
+  box-shadow: 0 0 11px #80fba585, inset 0 0 0 2px #ffffff80;
+}
+
+#eyeGesture {
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(3px 4px 3px #0c172753);
+}
+
+.eyeHud {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 4px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border-left: 3px solid #00c58e;
+  border-radius: 3px;
+  background: #102932eb;
+  box-shadow: 0 3px 10px #06192350;
+}
+
+.eyeHud strong { font-size: 13px; }
+.eyeHud span { color: #c2e8e3; font: 12px Consolas, monospace; }
+#eyeAct { padding: 4px 8px; font-size: 12px; margin-top: 3px; }
+.camera { z-index: 3; }
+.camera:has(#eyeFollow:not([hidden])) { flex-wrap: wrap; }
+.camera button[aria-pressed=true] { background: #67dfbf; color: #113b35; border-color: #67dfbf; }
+.eyeLookPad {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #8aada9;
+  border-radius: 6px;
+  background: #183136ed;
+}
+.eyeLookPad[hidden] { display: none; }
+.eyeLookPad button {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 2px 5px;
+  font-size: 17px;
+  line-height: 1;
+}
+
+#eyeScene[data-clean=true] { background: transparent; }
+#eyeScene[data-clean=true] .eyeHud { display: none; }
+.studio:has(#eyeScene[data-clean=true]:not([hidden])) { grid-template-rows: auto minmax(0, 1fr); }
+.studio:has(#eyeScene[data-clean=true]:not([hidden])) #model { right: 0; }
+.studio:has(#eyeScene[data-clean=true]:not([hidden])) :is(.workflow, .console) { display: none; }
+
+@media (max-width: 949px) {
+  .studio:has(#eyeScene:not([hidden])) { grid-template-rows: auto minmax(145px, 1fr) minmax(0, auto) auto; }
+  .studio:has(#eyeScene:not([hidden])) .workflow {
+    position: static;
+    width: auto;
+    max-height: min(31dvh, 263px);
+    margin: 0 6px;
+  }
+}
+
+@media (max-height: 630px) {
+  .eyeStation { top: 58%; padding: 8px 10px; }
+  .eyeScreen { min-height: 59px; margin: 4px 0; padding: 4px 8px; }
+  #eyeAct { margin: 0; }
+}
+
+@media (max-height: 500px) {
+  .eyeStation { right: 8px; }
+  .eyeHud { padding: 4px; top: 3px; left: 3px; }
+  .eyeHud strong, .eyeHud span { font-size: 10px; }
+}
+
+@media (max-width: 650px) {
+  .camera:has(#eyeFollow:not([hidden])) #cameraHint { display: none; }
+  .eyeStation { top: 64%; padding: 8px; }
+  .eyeStation::after { display: none; }
+  .eyeScreen { min-height: 60px; margin-block: 5px; }
+}
+
+@container (max-height: 245px) {
+  .eyeStation { top: 47%; padding: 5px 8px; }
+  .eyeStationHead { font-size: 10px; }
+  .eyeScreen { min-height: 0; margin: 3px 0; }
+  #eyeControl { min-height: 27px; margin-top: 4px; padding-block: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyeStation:not([hidden]) { animation: none; }
+}
